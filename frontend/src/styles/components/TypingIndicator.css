@@ -1,0 +1,287 @@
+/* Typing Indicator Container - Premium */
+.typing-indicator {
+  display: flex;
+  justify-content: flex-start;
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 4px 0;
+}
+
+.typing-wrapper {
+  display: flex;
+  gap: 14px;
+  max-width: 80%;
+}
+
+/* Avatar with Pulse Animation */
+.typing-avatar {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.25), rgba(192, 132, 252, 0.25));
+  border: 1.5px solid rgba(192, 132, 252, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: avatarPulse 1.5s ease-in-out infinite;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.typing-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #c084fc, #f472b6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.typing-avatar:hover::before {
+  opacity: 0.5;
+}
+
+.typing-avatar svg {
+  width: 20px;
+  height: 20px;
+  color: #c084fc;
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+/* Typing Bubble - Premium */
+.typing-bubble {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px 24px 24px 8px;
+  padding: 16px 24px;
+  min-width: 150px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: bubbleGlow 2s ease-in-out infinite;
+}
+
+/* Animated Gradient Border for Bubble */
+.typing-bubble::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.2), transparent);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Advanced Dots Animation */
+.typing-dots {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  justify-content: center;
+}
+
+.typing-dot {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #c084fc, #f472b6);
+  border-radius: 50%;
+  animation: typingDotAdvanced 1.2s infinite ease-in-out;
+  box-shadow: 0 0 6px rgba(192, 132, 252, 0.6);
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Typing Text with Pulse */
+.typing-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: textPulse 1.5s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.typing-text::before {
+  content: '🔍';
+  font-size: 10px;
+  animation: searchIcon 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes avatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.4);
+    border-color: rgba(192, 132, 252, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(192, 132, 252, 0);
+    border-color: rgba(192, 132, 252, 0.8);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes typingDotAdvanced {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+    box-shadow: 0 0 0px rgba(192, 132, 252, 0);
+  }
+  30% {
+    transform: translateY(-12px);
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
+  }
+}
+
+@keyframes bubbleGlow {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    border-color: rgba(192, 132, 252, 0.4);
+    box-shadow: 0 8px 25px rgba(192, 132, 252, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes searchIcon {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+/* Loading Progress Indicator (Optional) */
+.typing-progress {
+  margin-top: 10px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.typing-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #667eea, #c084fc, #f472b6);
+  animation: progressLoading 2s ease-in-out infinite;
+  border-radius: 2px;
+}
+
+@keyframes progressLoading {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+  50% {
+    width: 70%;
+    left: 0;
+  }
+  100% {
+    width: 100%;
+    left: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .typing-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .typing-avatar svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .typing-bubble {
+    padding: 12px 18px;
+    min-width: 120px;
+  }
+  
+  .typing-dots {
+    gap: 8px;
+  }
+  
+  .typing-dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .typing-text {
+    font-size: 10px;
+  }
+}
+
+/* Dark Mode Enhancement */
+@media (prefers-color-scheme: dark) {
+  .typing-bubble {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  }
+}

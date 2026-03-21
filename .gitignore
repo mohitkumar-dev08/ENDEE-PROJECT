@@ -1,0 +1,42 @@
+﻿# Virtual Environment
+backend/venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Node Modules
+node_modules/
+frontend/node_modules/
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+memories.json
+*.db
+
+# Build outputs
+dist/
+build/
