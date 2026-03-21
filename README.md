@@ -1,436 +1,232 @@
-\# 🧠 Endee AI Agent
+# 🧠 Endee AI Agent
 
+<p align="center">
+  <b>🚀 Intelligent AI Agent with Memory + Semantic Search + Local LLMs</b>
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+  <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+</p>
 
-\[!\[FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge\&logo=fastapi)](https://fastapi.tiangolo.com/)
+---
 
-\[!\[React](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)](https://reactjs.org/)
+## ✨ Overview
 
-\[!\[Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge\&logo=ollama\&logoColor=white)](https://ollama.ai/)
+**Endee AI Agent** is a powerful full-stack AI system that combines:
 
+* 🧠 Persistent Memory
+* 🔍 Semantic Search
+* 🤖 Local LLMs (via Ollama)
+* ⚡ FastAPI Backend + React Frontend
 
+👉 Designed to simulate **human-like intelligent conversations** with memory recall.
 
-\*\*An intelligent AI Agent with persistent memory, semantic search, and Ollama integration for natural conversations.\*\*
+---
 
+## 🚀 Features
 
+### 🤖 Core AI Capabilities
 
-\---
+* 🧠 **Persistent Memory** – Remembers user data across sessions
+* 🔍 **Semantic Search** – Context-based intelligent retrieval
+* 🤖 **LLM Powered** – Runs on Ollama (Llama2, TinyLlama, Mistral)
+* ❓ **Smart Query Detection** – Understands intent automatically
 
+---
 
+### 🎨 Frontend (React + Vite)
 
-\## 📋 Table of Contents
+* 💬 Modern Chat UI (like ChatGPT)
+* ⚡ Real-time typing indicators
+* 📂 Memory viewer panel
+* 🎬 Smooth animations (Framer Motion)
 
-\- \[✨ Features](#-features)
+---
 
-\- \[🏗️ Architecture](#️-architecture)
+### ⚙️ Backend (FastAPI)
 
-\- \[🚀 Quick Start](#-quick-start)
+* ⚡ High-performance REST API
+* 📦 JSON-based memory storage
+* 🔗 Ollama integration
+* ❤️ Health monitoring endpoints
 
-\- \[📦 Project Structure](#-project-structure)
+---
 
-\- \[🔧 Installation](#-installation)
+## 🏗️ Architecture
 
-\- \[🎯 Usage](#-usage)
+```text
+Frontend (React)
+     │
+     ▼
+Backend (FastAPI)
+     │
+     ├── Ollama (LLM)
+     ├── Memory Manager
+     ▼
+memories.json
+```
 
-\- \[🧪 API Endpoints](#-api-endpoints)
+---
 
-\- \[🐳 Docker Deployment](#-docker-deployment)
-
-\- \[📄 License](#-license)
-
-
-
-\---
-
-
-
-\## ✨ Features
-
-
-
-\### 🤖 Core Capabilities
-
-\- \*\*Intelligent Conversations\*\* - Powered by Ollama (Llama2, TinyLlama, Mistral)
-
-\- \*\*Persistent Memory\*\* - Remembers user information across sessions
-
-\- \*\*Semantic Search\*\* - Intelligent memory retrieval based on context
-
-\- \*\*Smart Question Detection\*\* - Automatically distinguishes between questions and statements
-
-
-
-\### 🎨 Frontend Features
-
-\- \*\*Modern Chat Interface\*\* - Clean, responsive UI with Tailwind CSS
-
-\- \*\*Real-time Typing Indicators\*\* - Visual feedback during AI responses
-
-\- \*\*Memory Panel\*\* - View stored memories and conversation history
-
-\- \*\*Smooth Animations\*\* - Framer Motion powered transitions
-
-
-
-\### ⚙️ Backend Features
-
-\- \*\*RESTful API\*\* - FastAPI with automatic OpenAPI documentation
-
-\- \*\*Memory Management\*\* - JSON-based persistent storage
-
-\- \*\*Ollama Integration\*\* - Local LLM inference
-
-\- \*\*Health Checks\*\* - Monitoring endpoints
-
-
-
-\---
-
-
-
-\## 🏗️ Architecture
-
-┌─────────────────────────────────────────────────────────────┐
-
-│ Frontend (React + Vite) │
-
-│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ │
-
-│ │ Chat UI │ │ Memory Panel │ │ Sidebar │ │
-
-│ └──────────────┘ └──────────────┘ └──────────────┘ │
-
-└───────────────────────────┬─────────────────────────────────┘
-
-│ HTTP
-
-┌───────────────────────────▼─────────────────────────────────┐
-
-│ Backend (FastAPI) │
-
-│ ┌──────────────────────────────────────────────────────┐ │
-
-│ │ AI Agent (Orchestrator) │ │
-
-│ │ ┌────────────────┐ ┌──────────────────┐ │ │
-
-│ │ │ Ollama │ │ Memory Manager │ │ │
-
-│ │ │ Integration │◄────►│ (Facts Storage) │ │ │
-
-│ │ └────────────────┘ └──────────────────┘ │ │
-
-│ └──────────────────────────────────────────────────────┘ │
-
-└─────────────────────────────────────────────────────────────┘
-
-│
-
-┌───────▼───────┐
-
-│ memories.json│
-
-└───────────────┘
-
-
-
-
-
-
-
-\---
-
-
-
-\## 🚀 Quick Start
-
-
-
-\### Prerequisites
-
-\- Python 3.9+
-
-\- Node.js 18+
-
-\- Ollama (optional, for AI responses)
-
-
-
-\### 30-Second Setup
-
-
+## 📦 Project Structure
 
 ```bash
+endee-ai-agent/
+│
+├── backend/
+│   ├── app/
+│   ├── memory/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   └── package.json
+│
+├── docker-compose.yml
+└── README.md
+```
 
-\# Clone the repository
+---
 
-git clone https://github.com/mohitkumar-dev08/ENDEE-PROJECT.git
+## ⚡ Quick Start
 
-cd ENDEE-PROJECT
+### 1️⃣ Clone Repo
 
+```bash
+git clone https://github.com/mohitkumar-dev08/endee.git
+cd endee
+```
 
+---
 
-\# Backend setup
+### 2️⃣ Backend Setup
 
+```bash
 cd backend
-
-pip install -r requirements.txt
-
-python -m uvicorn app.main:app --reload --port 8000
-
-
-
-\# Frontend setup (new terminal)
-
-cd frontend
-
-npm install
-
-npm run dev
-
-
-
-🔧 Installation
-
-1️⃣ Backend Setup
-
-bash
-
-cd backend
-
-
-
-\# Create virtual environment (recommended)
 
 python -m venv venv
-
-\# On Windows: venv\\Scripts\\activate
-
-\# On Mac/Linux: source venv/bin/activate
-
-
-
-\# Install dependencies
+venv\Scripts\activate   # Windows
 
 pip install -r requirements.txt
 
+python -m uvicorn app.main:app --reload
+```
 
+---
 
-\# Run the server
+### 3️⃣ Frontend Setup
 
-python -m uvicorn app.main:app --reload --port 8000
-
-2️⃣ Frontend Setup
-
-bash
-
+```bash
 cd frontend
 
-
-
-\# Install dependencies
-
 npm install
-
-
-
-\# Run development server
-
 npm run dev
+```
 
-3️⃣ Ollama Setup (Optional)
+---
 
-bash
+### 4️⃣ (Optional) Setup Ollama
 
-\# Install Ollama from https://ollama.ai
-
-
-
-\# Pull a model
-
+```bash
 ollama pull llama2
-
-\# or smaller model:
-
+# or
 ollama pull tinyllama
+```
 
-🎯 Usage
+---
 
-Basic Interaction Flow
+## 🎯 Usage
 
-Step	Example
+| Action       | Example            |
+| ------------ | ------------------ |
+| Save Info    | "My name is Mohit" |
+| Recall       | "What is my name?" |
+| Location     | "Where do I live?" |
+| Clear Memory | `/clear`           |
 
-Add Information	User: My name is Rahul → AI: ✅ Got it! I'll remember: My name is Rahul
+---
 
-Add More Info	User: I live in Mumbai and I love coding → AI: ✅ Got it! I'll remember: I live in Mumbai
+## 🧪 API Endpoints
 
-Ask Question	User: What is my name? → AI: My name is Rahul
+| Method | Endpoint           | Description     |
+| ------ | ------------------ | --------------- |
+| GET    | /health            | Health check    |
+| POST   | /api/chat          | Send message    |
+| GET    | /api/memory/list   | Get memories    |
+| POST   | /api/memory/clear  | Clear memory    |
+| GET    | /api/memory/search | Semantic search |
 
-Ask Location	User: Where do I live? → AI: I live in Mumbai
+📄 Docs: http://localhost:8000/docs
 
-Commands
+---
 
-Command	Description
+## 🐳 Docker Deployment
 
-/clear	Clear all memories
-
-/memories	List all stored memories
-
-what is my name?	Retrieve stored name
-
-where do I live?	Retrieve stored location
-
-API Testing
-
-bash
-
-\# Health check
-
-curl http://localhost:8000/health
-
-
-
-\# Send a message
-
-curl -X POST http://localhost:8000/api/chat \\
-
-&#x20; -H "Content-Type: application/json" \\
-
-&#x20; -d '{"message":"My name is John"}'
-
-
-
-\# Get all memories
-
-curl http://localhost:8000/api/memory/list
-
-
-
-\# Clear all memories
-
-curl -X POST http://localhost:8000/api/memory/clear
-
-🧪 API Endpoints
-
-Method	Endpoint	Description
-
-GET	/	Root endpoint - API info
-
-GET	/health	Health check with agent stats
-
-POST	/api/chat	Send message to AI agent
-
-GET	/api/memory/list	List all stored memories
-
-GET	/api/memory/search	Search memories by query
-
-POST	/api/memory/clear	Clear all memories
-
-GET	/api/memory/stats	Memory statistics
-
-Interactive Documentation: http://localhost:8000/docs
-
-
-
-🐳 Docker Deployment
-
-Build and Run with Docker Compose
-
-bash
-
-\# Build and start all services
-
+```bash
 docker-compose up --build
+```
 
+Run in background:
 
-
-\# Run in background
-
+```bash
 docker-compose up -d
+```
 
+Stop:
 
-
-\# Stop all services
-
+```bash
 docker-compose down
+```
 
-Individual Containers
+---
 
-bash
+## 💻 Tech Stack
 
-\# Backend only
+| Category | Tech                  |
+| -------- | --------------------- |
+| Backend  | FastAPI, Python       |
+| Frontend | React, Vite, Tailwind |
+| AI       | Ollama (LLMs)         |
+| Storage  | JSON                  |
+| DevOps   | Docker                |
 
-docker build -t endee-backend ./backend
+---
 
-docker run -p 8000:8000 endee-backend
+## 🌟 Future Improvements
 
+* 🔐 Authentication system
+* ☁️ Cloud memory storage
+* 🧠 Vector DB (FAISS / Pinecone)
+* 📱 Mobile responsive UI
 
+---
 
-\# Frontend only
+## 🤝 Contributing
 
-docker build -t endee-frontend ./frontend
+```bash
+git checkout -b feature/new-feature
+git commit -m "Added new feature"
+git push origin feature/new-feature
+```
 
-docker run -p 5173:5173 endee-frontend
+---
 
-💻 Tech Stack
+## 📄 License
 
-Category	Technology
+MIT License
 
-Backend	FastAPI, Python 3.9+, Uvicorn
+---
 
-Frontend	React 18, Vite, Tailwind CSS
+## 👨‍💻 Author
 
-AI/ML	Ollama, Llama2/TinyLlama
+**Mohit Kumar**
+🚀 Data Science & AI Enthusiast
 
-Memory	JSON (local), Endee (optional)
+---
 
-Container	Docker, Docker Compose
-
-🤝 Contributing
-
-Fork the repository
-
-
-
-Create feature branch: git checkout -b feature/amazing-feature
-
-
-
-Commit changes: git commit -m 'Add amazing feature'
-
-
-
-Push: git push origin feature/amazing-feature
-
-
-
-Open a Pull Request
-
-
-
-📄 License
-
-This project is licensed under the MIT License.
-
-
-
-🙏 Acknowledgments
-
-FastAPI - Modern web framework
-
-
-
-Ollama - Local LLM inference
-
-
-
-React - UI library
-
-
-
-Tailwind CSS - Utility-first CSS
-
-
-
-Made with ❤️ by Mohit Kumar
-
+<p align="center">
+  Made with ❤️ | Endee AI Agent
+</p>
